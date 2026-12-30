@@ -11,6 +11,7 @@ import {
 import { RevealObserver } from "@/components/reveal-observer";
 import { Footer } from "@/components/footer";
 import { EdgeRaindrops } from "@/components/edge-raindrops";
+import { SelectionUnderline } from "@/components/selection-underline";
 import "./globals.css";
 
 const inter = localFont({
@@ -67,11 +68,12 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body
-        className={`${inter.className} bg-neutral-100 text-black antialiased selection:bg-neutral-200 dark:bg-neutral-950 dark:text-neutral-200 dark:[--shadow-aceternity:0px_2px_3px_-1px_#ffffff1a,0px_1px_0px_0px_#ffffff05,0px_0px_0px_1px_#ffffff14] dark:[--shadow-section:inset_0px_1px_4px_0px_var(--color-neutral-950),inset_0px_-1px_4px_0px_var(--color-neutral-950)]`}
+        className={`${inter.className} bg-neutral-100 text-black antialiased dark:bg-neutral-950 dark:text-neutral-200 dark:[--shadow-aceternity:0px_2px_3px_-1px_#ffffff1a,0px_1px_0px_0px_#ffffff05,0px_0px_0px_1px_#ffffff14] dark:[--shadow-section:inset_0px_1px_4px_0px_var(--color-neutral-950),inset_0px_-1px_4px_0px_var(--color-neutral-950)]`}
       >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <NavigationProvider>
             <RevealObserver />
+            <SelectionUnderline />
             <EdgeRaindrops />
             <a
               href="#main-content"

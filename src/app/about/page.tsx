@@ -23,6 +23,8 @@ export default function AboutPage() {
     name: project.name,
     image: project.image,
     imageAlt: project.imageAlt,
+    imageClassName:
+      "imageClassName" in project ? project.imageClassName : undefined,
     position: positions[index],
     href: project.href,
   }));

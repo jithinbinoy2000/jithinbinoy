@@ -1,4 +1,742 @@
 {
+  "how-i-work-with-ai-agents": [
+    {
+      "tag": "h1",
+      "children": [
+        {
+          "tag": "text",
+          "text": "How I actually work with AI agents"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Most of the work I do with an AI agent starts before the first code change. I prepare the project structure, write down the idea and work through the decisions that need my input. Once those decisions are clear, I separate implementation from testing and review the result myself."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Start with a structure people can follow"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "I keep starter projects for the stacks I work with. A Next.js project already gives me a useful starting layout; for other kinds of projects, I prepare a similar foundation that suits the stack. The goal is a structure another contributor can open and understand."
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "For a backend, that might mean modules with controllers, services, models and routes, alongside shared middleware. I include an example module that shows how I expect the code to be written and documented. The agent can follow an existing pattern, and the next developer has the same reference."
+        }
+      ]
+    },
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            {
+              "tag": "text",
+              "text": "src/\n  modules/\n    bookings/\n      controllers/\n      services/\n      models/\n      routes/\n  middleware/\n  shared/\nREADME.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "This is an example, not a folder layout I force onto every project. I choose the structure for the application and keep it consistent as the code grows."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Give the agent a written project context"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "I write the project idea in the README: what the product does, who uses it and how the main workflows should behave. I include examples where a short description would leave room for interpretation. This gives both the agent and future contributors a shared starting point."
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Then I break the work into modules and keep a small context note for each one. These notes help me carry decisions between sessions instead of rebuilding the whole conversation every time."
+        }
+      ]
+    },
+    {
+      "tag": "ul",
+      "children": [
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "text",
+              "text": "The purpose of the module and the people using it."
+            }
+          ]
+        },
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "text",
+              "text": "Its inputs, outputs and boundaries with other modules."
+            }
+          ]
+        },
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "text",
+              "text": "The business rules and decisions we have already agreed."
+            }
+          ]
+        },
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "text",
+              "text": "Existing code examples and the documentation that needs updating."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Use “grill me” before each module"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "I use a “grill me” skill to make the agent question the brief. It should bring unclear rules, conflicting requirements and possible approaches back to me. I want to make those decisions before they become assumptions inside the code."
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Tax is a useful example. An agent can write a calculation, but the project still needs an agreed rule for which rate applies, which amounts it covers and how the result should be rounded. Those details have to come from an authoritative requirement."
+        }
+      ]
+    },
+    {
+      "tag": "ul",
+      "children": [
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "text",
+              "text": "Where does the applicable tax rule come from?"
+            }
+          ]
+        },
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "text",
+              "text": "Is the amount inclusive or exclusive of tax?"
+            }
+          ]
+        },
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "text",
+              "text": "Are there minimum amounts, thresholds or exemptions?"
+            }
+          ]
+        },
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "text",
+              "text": "How do discounts and rounding affect the final amount?"
+            }
+          ]
+        },
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "text",
+              "text": "What should happen when the required information is missing?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "I answer the questions, resolve conflicts and save the decisions with the module context. I repeat this for each module. A question that seems small at the start can change the data model, the interface or the expected test result."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Turn the decisions into a two-part metaprompt"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "After the questions are settled, I ask the agent to inspect the actual project and prepare a metaprompt: a work brief based on the agreed decisions and the code that already exists. I split that brief into implementation and testing."
+        }
+      ]
+    },
+    {
+      "tag": "h3",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Part one: implementation"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "The implementation brief explains the module, the existing patterns to follow, the files involved and the behavior we expect. It includes the decisions from the questioning step and the documentation changes that belong with the work. That gives the coding agent a concrete task to work through."
+        }
+      ]
+    },
+    {
+      "tag": "h3",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Part two: testing"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "The testing brief covers the normal workflow and the ways it could fail. I ask the agent to propose difficult scenarios, then question those scenarios too. If an expected result is unclear, we settle that rule before using it to judge the implementation."
+        }
+      ]
+    },
+    {
+      "tag": "ul",
+      "children": [
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "text",
+              "text": "Empty, invalid or incomplete input."
+            }
+          ]
+        },
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "text",
+              "text": "Repeated submissions, retries and conflicting updates."
+            }
+          ]
+        },
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "text",
+              "text": "A connection dropping halfway through an action."
+            }
+          ]
+        },
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "text",
+              "text": "Missing permissions, stale data and unexpected responses."
+            }
+          ]
+        },
+        {
+          "tag": "li",
+          "children": [
+            {
+              "tag": "text",
+              "text": "Slow devices, narrow screens and workflows with no data yet."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Some cases need research or another discussion. I make time for that before treating the plan as ready. The testing brief should tell us what a correct result means, including when something goes wrong."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Review the code and try the workflow myself"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "With the brief ready, I move into implementation. I review the changes, run the checks and manually try the workflow. An agent reporting that a task is complete is the start of that review."
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "I check the surrounding behavior too. A change can work in isolation and still interfere with another part of the application. I want to understand what changed and see the result in use before moving on."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Spend time on the next action"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "I spend a lot of time on UI and UX because the product has to make sense to the people using it. A first-time visitor needs clear, discoverable actions. Someone who uses the product every day also needs a quick way to repeat common work."
+        }
+      ]
+    },
+    {
+      "tag": "h3",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Make repeated work quicker"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "In a desktop app, opening File, then New, then New document takes three steps. A shortcut such as Ctrl+N or ⌘N can make that action quicker while the menu remains available. For a website, I check that shortcuts fit the browser, operating system and accessibility needs."
+        }
+      ]
+    },
+    {
+      "tag": "h3",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Give an empty state a useful next step"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "“Your cart is empty” describes the situation, but the person still needs a way forward. I might show relevant products or a Continue shopping button. The message explains the state, and the action helps the person continue."
+        }
+      ]
+    },
+    {
+      "tag": "h3",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Offer a useful option when a product is unavailable"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "When a product is out of stock, purchasing it may be unavailable. If the product supports it, I can offer Notify me or Save to wishlist. That gives someone a way to keep their interest in the item and makes the next step clear."
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "I think about these choices from the customer’s perspective and research the workflow manually. I look at what the person needs to understand, what they can do next and what will happen after they act. The details can be small, but they deserve deliberate decisions."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Agree on the words before applying them everywhere"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "I keep a document or table for button labels, accessible names and messages. I review the wording, make the manual changes I want and then give the agent a brief to apply it consistently. This keeps the interface language part of the implementation plan."
+        }
+      ]
+    },
+    {
+      "tag": "table",
+      "children": [
+        {
+          "tag": "caption",
+          "children": [
+            {
+              "tag": "text",
+              "text": "An example UI copy checklist"
+            }
+          ]
+        },
+        {
+          "tag": "thead",
+          "children": [
+            {
+              "tag": "tr",
+              "children": [
+                {
+                  "tag": "th",
+                  "children": [
+                    {
+                      "tag": "text",
+                      "text": "State"
+                    }
+                  ]
+                },
+                {
+                  "tag": "th",
+                  "children": [
+                    {
+                      "tag": "text",
+                      "text": "Label, accessible name and message"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "tag": "tbody",
+          "children": [
+            {
+              "tag": "tr",
+              "children": [
+                {
+                  "tag": "td",
+                  "children": [
+                    {
+                      "tag": "text",
+                      "text": "New document"
+                    }
+                  ]
+                },
+                {
+                  "tag": "td",
+                  "children": [
+                    {
+                      "tag": "strong",
+                      "children": [
+                        {
+                          "tag": "text",
+                          "text": "Button: "
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "text",
+                      "text": "New document"
+                    },
+                    {
+                      "tag": "br"
+                    },
+                    {
+                      "tag": "strong",
+                      "children": [
+                        {
+                          "tag": "text",
+                          "text": "Accessible name: "
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "text",
+                      "text": "Create a new document"
+                    },
+                    {
+                      "tag": "br"
+                    },
+                    {
+                      "tag": "strong",
+                      "children": [
+                        {
+                          "tag": "text",
+                          "text": "Response: "
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "text",
+                      "text": "Document created."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "tr",
+              "children": [
+                {
+                  "tag": "td",
+                  "children": [
+                    {
+                      "tag": "text",
+                      "text": "Empty cart"
+                    }
+                  ]
+                },
+                {
+                  "tag": "td",
+                  "children": [
+                    {
+                      "tag": "strong",
+                      "children": [
+                        {
+                          "tag": "text",
+                          "text": "Button: "
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "text",
+                      "text": "Continue shopping"
+                    },
+                    {
+                      "tag": "br"
+                    },
+                    {
+                      "tag": "strong",
+                      "children": [
+                        {
+                          "tag": "text",
+                          "text": "Accessible name: "
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "text",
+                      "text": "Continue shopping for products"
+                    },
+                    {
+                      "tag": "br"
+                    },
+                    {
+                      "tag": "strong",
+                      "children": [
+                        {
+                          "tag": "text",
+                          "text": "Response: "
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "text",
+                      "text": "Open the product list."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "tag": "tr",
+              "children": [
+                {
+                  "tag": "td",
+                  "children": [
+                    {
+                      "tag": "text",
+                      "text": "Out of stock"
+                    }
+                  ]
+                },
+                {
+                  "tag": "td",
+                  "children": [
+                    {
+                      "tag": "strong",
+                      "children": [
+                        {
+                          "tag": "text",
+                          "text": "Button: "
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "text",
+                      "text": "Notify me"
+                    },
+                    {
+                      "tag": "br"
+                    },
+                    {
+                      "tag": "strong",
+                      "children": [
+                        {
+                          "tag": "text",
+                          "text": "Accessible name: "
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "text",
+                      "text": "Notify me when this product is available"
+                    },
+                    {
+                      "tag": "br"
+                    },
+                    {
+                      "tag": "strong",
+                      "children": [
+                        {
+                          "tag": "text",
+                          "text": "Response: "
+                        }
+                      ]
+                    },
+                    {
+                      "tag": "text",
+                      "text": "You’re on the notification list."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Success messages belong after a confirmed result. I review loading, validation and failure messages in the same document, so the wording explains the actual state of the operation."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Bring another agent into the review"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "In my workflow, I often use Claude Code for the questioning step and the metaprompt, then ChatGPT for implementation. I return to Claude Code for another review, difficult scenarios and checks across devices. I still test the result manually and make the interface changes that need my judgment."
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "The useful result for me is a project another developer can understand and a product a customer can use. Structure, clear questions, a testing plan and careful interface decisions all contribute to that. I keep responsibility for the decisions and the final result."
+        }
+      ]
+    }
+  ],
   "realtime-voice-actions": [
     {
       "tag": "h1",

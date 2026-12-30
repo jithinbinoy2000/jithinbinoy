@@ -3,6 +3,53 @@
 @source "../";
 @plugin "@tailwindcss/typography";
 
+@layer base {
+  ::selection {
+    @apply bg-neutral-200 text-neutral-950;
+  }
+
+  .dark ::selection {
+    @apply bg-neutral-700 text-neutral-50;
+  }
+
+  [data-selection-underline] ::selection {
+    @apply bg-transparent text-current;
+  }
+
+  /* Editing keeps a native selection so caret and touch controls remain clear. */
+  [data-selection-underline]
+    :is(
+      input,
+      textarea,
+      [contenteditable]:not([contenteditable="false"]),
+      [role="textbox"]
+    )::selection,
+  [data-selection-underline]
+    [contenteditable]:not([contenteditable="false"])
+    ::selection {
+    @apply bg-neutral-200 text-neutral-950;
+  }
+
+  .dark[data-selection-underline]
+    :is(
+      input,
+      textarea,
+      [contenteditable]:not([contenteditable="false"]),
+      [role="textbox"]
+    )::selection,
+  .dark[data-selection-underline]
+    [contenteditable]:not([contenteditable="false"])
+    ::selection {
+    @apply bg-neutral-700 text-neutral-50;
+  }
+
+  @variant forced-colors {
+    :root ::selection {
+      @apply bg-[Highlight] text-[HighlightText];
+    }
+  }
+}
+
 @utility scrollbar-hidden {
   @apply scrollbar-none;
   -ms-overflow-style: none;

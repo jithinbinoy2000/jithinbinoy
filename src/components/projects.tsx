@@ -24,7 +24,7 @@ export function Projects({ all = false }: { all?: boolean }) {
         loading={index === 0 ? "eager" : "lazy"}
         fetchPriority={index === 0 ? "high" : "auto"}
         frameClassName="aspect-[64/45] w-full overflow-hidden rounded-xl"
-        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none"
+        className={`h-full w-full ${"imageClassName" in project ? project.imageClassName : "object-cover"} transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none`}
       />
       <div className="flex flex-1 flex-col justify-between py-4 transition-all duration-300 group-hover:px-4 group-focus-within:px-4 motion-reduce:transition-none">
         <h3 className="mt-2 font-medium tracking-tight text-neutral-500 dark:text-neutral-200">

@@ -7,6 +7,7 @@ type ProjectPreview = {
   name: string;
   image: string;
   imageAlt?: string;
+  imageClassName?: string;
   position?: string;
   href?: string | null;
 };
@@ -44,7 +45,7 @@ export function ProjectGallery({
             height={160}
             sizes="240px"
             frameClassName="pointer-events-none relative z-10 h-40 w-full"
-            className="h-full w-full object-cover"
+            className={`h-full w-full ${place.imageClassName ?? "object-cover"}`}
           />
           <h3 className="mt-4 text-center text-base font-bold text-neutral-700 dark:text-neutral-300">
             {place.href ? (

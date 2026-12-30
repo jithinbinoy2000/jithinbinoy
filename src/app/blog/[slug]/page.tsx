@@ -33,7 +33,11 @@ export default async function ArticlePage({
     <article className="px-4">
       <ProgressiveImage
         src={article.image}
-        alt={`Concept illustration for ${article.title}`}
+        alt={
+          "imageAlt" in article
+            ? article.imageAlt
+            : `Concept illustration for ${article.title}`
+        }
         width={1280}
         height={900}
         loading="eager"

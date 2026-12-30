@@ -23,9 +23,10 @@ export const portfolio = {
       homeDescription:
         "An embeddable voice and chat agent for answers, bookings, cart actions and CRM workflows.",
       tags: ["React", "Node.js", "WebSockets"],
-      image: "/images/projects/website-voice-assistant.webp",
+      image: "/images/projects/website-voice-assistant-hero.png",
+      imageClassName: "bg-white object-contain",
       imageAlt:
-        "Concept preview of a dark website hero with a voice assistant widget offering to book a meeting.",
+        "AI-powered voice conversations hero with a robot illustration and a Get Started button on a white background.",
       href: null,
       source: null,
       context: "Confidential client work",
@@ -122,6 +123,18 @@ export const portfolio = {
     },
   ],
   articles: [
+    {
+      slug: "how-i-work-with-ai-agents",
+      title: "How I actually work with AI agents",
+      date: "Wednesday, Dec 30, 2026",
+      excerpt:
+        "I start with project structure and clear questions. Then I separate implementation, testing and UX review.",
+      homeExcerpt:
+        "I start with project structure and clear questions. Then I separate implementation, testing and UX review.",
+      image: "/images/articles/ai-agent-workflow.webp",
+      imageAlt:
+        "A workflow illustration connecting project context, questions and decisions, and implementation, testing and UX review.",
+    },
     {
       slug: "realtime-voice-actions",
       title: "A voice agent needs an action boundary",
