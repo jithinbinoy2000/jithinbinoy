@@ -3,6 +3,8 @@ import articles from "@/data/articles.json";
 import { ArticleContent, type ArticleNode } from "@/components/article-content";
 import { notFound } from "next/navigation";
 import { portfolio } from "@/data/portfolio";
+import { profile } from "@/data/profile";
+import { createPageMetadata } from "@/lib/metadata";
 
 export function generateStaticParams() {
   return portfolio.articles.map(({ slug }) => ({ slug }));
@@ -13,11 +15,16 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  return {
-    title:
-      portfolio.articles.find((article) => article.slug === slug)?.title ??
-      "Article not found",
-  };
+  const article = portfolio.articles.find((article) => article.slug === slug);
+  if (!article) notFound();
+  return createPageMetadata({
+    title: article.title,
+    description: article.excerpt,
+    path: `/blog/${article.slug}`,
+    image: article.shareImage,
+    imageAlt: `${article.title} — an article by ${profile.name}`,
+    article: true,
+  });
 }
 export default async function ArticlePage({
   params,

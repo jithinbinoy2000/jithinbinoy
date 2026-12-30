@@ -1,5 +1,6 @@
 import { profile } from "@/data/profile";
 import { metadataOrigin, shareCopy } from "@/lib/site";
+import { createPageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { ThemeProvider } from "next-themes";
@@ -26,35 +27,17 @@ const inter = localFont({
 });
 
 export const metadata: Metadata = {
+  ...createPageMetadata({
+    title: shareCopy.title,
+    description: shareCopy.description,
+    path: "/",
+  }),
   metadataBase: metadataOrigin(),
   title: `${profile.name} — ${profile.role}`,
   description: profile.intro,
-  openGraph: {
-    type: "website",
-    locale: "en_IN",
-    siteName: `${profile.name} — Portfolio`,
-    title: shareCopy.title,
-    description: shareCopy.description,
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: `${profile.name}, full-stack developer — SaaS, real-time applications and thoughtful interfaces`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: shareCopy.title,
-    description: shareCopy.description,
-    images: [
-      {
-        url: "/opengraph-image",
-        alt: `${profile.name} — Full-stack Developer`,
-      },
-    ],
-  },
+  applicationName: `${profile.name} — Portfolio`,
+  authors: [{ name: profile.name }],
+  creator: profile.name,
 };
 
 export default function RootLayout({

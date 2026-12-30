@@ -1,3 +1,4 @@
+import { createPageMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import { CircleCheck } from "lucide-react";
 import { Intro } from "@/components/intro";
@@ -17,6 +18,12 @@ const positions = [
   "top-44 left-[55%] rotate-[5deg]",
   "top-12 left-[35%] rotate-[4deg]",
 ];
+
+export const metadata = createPageMetadata({
+  title: "About Jithin Binoy — Full-stack Developer",
+  description: profile.about,
+  path: "/about",
+});
 
 export default function AboutPage() {
   const cards = portfolio.projects.map((project, index) => ({

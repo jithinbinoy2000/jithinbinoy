@@ -23,10 +23,10 @@ export const portfolio = {
       homeDescription:
         "An embeddable voice and chat agent for answers, bookings, cart actions and CRM workflows.",
       tags: ["React", "Node.js", "WebSockets"],
-      image: "/images/projects/website-voice-assistant-hero.png",
-      imageClassName: "bg-white object-contain",
+      image: "/images/projects/website-voice-assistant-conversation.webp",
+      imageClassName: "bg-[#101013] object-contain",
       imageAlt:
-        "AI-powered voice conversations hero with a robot illustration and a Get Started button on a white background.",
+        "Voice assistant concept showing a visitor booking a demo, a calendar confirmation, an audio waveform and voice controls beside a small robot.",
       href: null,
       source: null,
       context: "Confidential client work",
@@ -125,6 +125,7 @@ export const portfolio = {
   articles: [
     {
       slug: "how-i-work-with-ai-agents",
+      shareImage: "/images/social/how-i-work-with-ai-agents.jpg",
       title: "How I actually work with AI agents",
       date: "Wednesday, Dec 30, 2026",
       excerpt:
@@ -137,6 +138,7 @@ export const portfolio = {
     },
     {
       slug: "realtime-voice-actions",
+      shareImage: "/images/social/realtime-voice-actions.jpg",
       title: "A voice agent needs an action boundary",
       date: "Tuesday, Dec 29, 2026",
       excerpt:
@@ -147,6 +149,7 @@ export const portfolio = {
     },
     {
       slug: "wordpress-voice-widget",
+      shareImage: "/images/social/wordpress-voice-widget.jpg",
       title: "One voice widget, many websites",
       date: "Tuesday, Dec 29, 2026",
       excerpt:
@@ -157,6 +160,7 @@ export const portfolio = {
     },
     {
       slug: "vector-knowledge-retrieval",
+      shareImage: "/images/social/vector-knowledge-retrieval.jpg",
       title: "A vector match is not a verified answer",
       date: "Tuesday, Dec 29, 2026",
       excerpt:
@@ -167,6 +171,7 @@ export const portfolio = {
     },
     {
       slug: "booking-consistency",
+      shareImage: "/images/social/booking-consistency.jpg",
       title: "A calendar is not a booking system",
       date: "Tuesday, Dec 29, 2026",
       excerpt:
@@ -177,6 +182,7 @@ export const portfolio = {
     },
     {
       slug: "reconnecting-websockets",
+      shareImage: "/images/social/reconnecting-websockets.jpg",
       title: "WebSockets that survive a reconnect",
       date: "Tuesday, Dec 29, 2026",
       excerpt:
@@ -187,6 +193,7 @@ export const portfolio = {
     },
     {
       slug: "cache-invalidation",
+      shareImage: "/images/social/cache-invalidation.jpg",
       title: "Caching without serving yesterday's state",
       date: "Tuesday, Dec 29, 2026",
       excerpt:
