@@ -1,4 +1,7 @@
 export const technologyIcons = {
+  HTML5: "/icons/html5-original.svg",
+  CSS3: "/icons/css3-original.svg",
+  JavaScript: "/icons/javascript-original.svg",
   React: "/icons/react-original.svg",
   "Next.js": "/icons/nextjs-original.svg",
   TypeScript: "/icons/typescript-original.svg",

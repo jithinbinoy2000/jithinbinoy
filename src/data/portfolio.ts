@@ -105,6 +105,21 @@ export const portfolio = {
       source: "https://github.com/jithinbinoy2000/Kerala_It_Jobs",
       context: "Public repository",
     },
+    {
+      slug: "js-developers-group",
+      name: "JS Developers Group",
+      description:
+        "Showcases construction services and completed residential, commercial and industrial projects. Visitors can request a quote or enquire about a 3D design. Contact and WhatsApp links give potential clients a direct way to discuss their requirements.",
+      homeDescription:
+        "Construction services, project showcases and enquiries for quotes or 3D designs.",
+      tags: ["Next.js"],
+      image: "/images/projects/js-developers-group.webp",
+      imageAlt:
+        "Screenshot of the JS Developers Group homepage, with its construction crane hero and 3D design enquiry button.",
+      href: "https://jsdevelopersgroup.com/",
+      source: null,
+      context: "Public website",
+    },
   ],
   articles: [
     {

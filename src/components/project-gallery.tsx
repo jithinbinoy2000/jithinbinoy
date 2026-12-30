@@ -6,6 +6,7 @@ import { useRef } from "react";
 type ProjectPreview = {
   name: string;
   image: string;
+  imageAlt?: string;
   position?: string;
   href?: string | null;
 };
@@ -33,12 +34,12 @@ export function ProjectGallery({
           whileDrag={reduced ? undefined : { scale: 1.04, zIndex: 20 }}
           whileFocus={reduced ? { zIndex: 20 } : { zIndex: 20, scale: 1.02 }}
           tabIndex={0}
-          aria-label={`${place.name} project concept, draggable. Use Tab to browse projects`}
+          aria-label={`${place.name} project preview, draggable. Use Tab to browse projects`}
           className={`absolute min-h-54 w-60 cursor-grab touch-none overflow-hidden rounded-md bg-neutral-100 p-2 shadow-2xl active:cursor-grabbing focus-visible:z-20 focus-visible:outline-2 focus-visible:outline-offset-2 dark:bg-neutral-900 ${place.position}`}
         >
           <ProgressiveImage
             src={place.image}
-            alt={`Concept illustration of ${place.name}`}
+            alt={place.imageAlt ?? `${place.name} project preview`}
             width={320}
             height={160}
             sizes="240px"

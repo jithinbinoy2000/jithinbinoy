@@ -15,12 +15,14 @@ const positions = [
   "top-20 right-[15%] rotate-[2deg]",
   "top-24 left-[25%] rotate-[-7deg]",
   "top-44 left-[55%] rotate-[5deg]",
+  "top-12 left-[35%] rotate-[4deg]",
 ];
 
 export default function AboutPage() {
   const cards = portfolio.projects.map((project, index) => ({
     name: project.name,
     image: project.image,
+    imageAlt: project.imageAlt,
     position: positions[index],
     href: project.href,
   }));
