@@ -1,0 +1,14 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+.env*
+!.env.example
+.prettiercache
+coverage/
+.playwright-cli/
+playwright-report/
+test-results/
+output/
+/AGENTS.md

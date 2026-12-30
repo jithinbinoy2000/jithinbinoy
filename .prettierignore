@@ -1,0 +1,12 @@
+node_modules/
+.next/
+public/
+output/
+.playwright-cli/
+playwright-report/
+test-results/
+coverage/
+package-lock.json
+next-env.d.ts
+AGENTS.md
+*.tsbuildinfo

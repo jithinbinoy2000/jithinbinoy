@@ -1,0 +1,1132 @@
+{
+  "realtime-voice-actions": [
+    {
+      "tag": "h1",
+      "children": [
+        {
+          "tag": "text",
+          "text": "A voice agent needs an action boundary"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "A website assistant becomes more useful when it can do something after answering a question. That might mean adding an item to a cart, finding a meeting slot or creating a lead. The important design decision is how a conversation becomes an authorized action."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Keep the conversation and the application separate"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "The voice session should not become a second backend with its own business rules. I would expose a small set of application-owned tools and let the agent request those tools. The same authorization and validation rules should apply whether a person clicks a button or asks the assistant to do it."
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "A cart action needs a valid product and a permitted quantity, not a convincing sentence from a model. A booking action still needs the availability checks that protect the normal booking form. The browser should display the server result rather than treating the spoken request as proof that something happened."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Make the action contract small"
+        }
+      ]
+    },
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            {
+              "tag": "text",
+              "text": "{\n  \"action\": \"add_cart_item\",\n  \"requestId\": \"request_example\",\n  \"arguments\": {\n    \"productId\": \"product_example\",\n    \"quantity\": 1\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "This envelope illustrates a request, not a completed purchase. The server must validate the schema, derive the account and session from trusted context, and check permissions before calling the application service. A request identifier helps recognize a retry, but the application still needs an actual idempotency policy."
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Some operations need a clear confirmation step before execution. A visitor should see the item, quantity or meeting time they are about to confirm. A CRM write should also respect consent and should not silently collect more personal information than the workflow needs."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Treat real-time audio as a recoverable session"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Browser audio can use a WebRTC connection, while other session events may travel through a data channel or a separate connection. The right transport depends on the service, network conditions and deployment model. Long-lived provider credentials belong on the server, with the browser receiving only a narrowly scoped session when the architecture requires one."
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Microphone access should start from an explicit visitor action. The interface needs visible listening, thinking and speaking states, plus a way to stop the session. Text chat should remain available when microphone access is declined or the environment is too noisy."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Recover without repeating work"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "An interrupted voice response does not mean an action was cancelled. I would keep action status separate from audio playback and reconcile pending requests after a reconnect. Otherwise a visitor can hear the same confirmation twice or accidentally create the same booking again."
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Useful tests include speaking while the assistant is talking, dropping the connection during a tool call and retrying a completed request. The result should remain understandable in both the transcript and the application UI. A reliable assistant is one whose actions are easy to inspect, not just one whose voice sounds natural."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Further reading"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection",
+          "children": [
+            {
+              "tag": "text",
+              "text": "MDN: RTCPeerConnection"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia",
+          "children": [
+            {
+              "tag": "text",
+              "text": "MDN: microphone permissions with getUserMedia"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "wordpress-voice-widget": [
+    {
+      "tag": "h1",
+      "children": [
+        {
+          "tag": "text",
+          "text": "One voice widget, many websites"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "A website widget should fit into the host site without taking over its frontend. The same visitor interface may need to run inside WordPress, a React application or a plain HTML page. I would keep the voice experience in one compiled bundle and make each host integration a small adapter."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Give the host a narrow integration surface"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "A widget can expose a mount function, a custom element or another small browser-facing entry point. The host should provide only the public configuration needed to identify the installation and its appearance. Private provider keys and CRM credentials must stay behind the service boundary."
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "The integration should also define cleanup. Client-side navigation must not leave a microphone stream, event listener or duplicate widget behind. An idempotent mount operation helps when a page builder or route transition initializes the same part of the page more than once."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Load the bundle through WordPress"
+        }
+      ]
+    },
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            {
+              "tag": "text",
+              "text": "<?php\n/**\n * Plugin Name: Site Voice Widget\n */\nadd_action('wp_enqueue_scripts', function () {\n    wp_enqueue_script(\n        'site-voice-widget',\n        plugins_url('assets/widget.js', __FILE__),\n        array(),\n        '1.0.0',\n        array('in_footer' => true, 'strategy' => 'defer')\n    );\n});"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "This loader targets WordPress 6.3 or newer, which supports script loading strategies. It assumes the local widget.js bundle creates its own isolated mount point. The snippet loads that bundle; it does not implement authentication or a complete voice service."
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Using the enqueue API gives WordPress a script handle, a version and a loading location. It is easier to manage than pasting the same script into several templates. A real plugin should also decide which pages need the widget and avoid loading visitor functionality inside the admin area."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Respect the page around the widget"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Page builders, caching plugins and theme styles can all affect an embedded interface. Namespaced styles or a carefully designed shadow root can reduce accidental collisions. Style isolation does not replace a security boundary, and the widget still needs to work with the host’s content security policy."
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Load the small launcher before starting an expensive voice session. Microphone access should follow a clear click, and the visitor should be able to continue in text. Session setup failures should leave the host page usable instead of replacing it with a full-page error."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Keep permissions on the server"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "A public installation identifier is not an API secret. The backend still needs appropriate authentication, allowed capabilities, quotas and abuse controls for its endpoints. Checking an Origin header can help enforce a browser integration policy, but it should not be mistaken for proof of a user’s identity."
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Authenticated cart and booking actions should call the host application through an explicitly authorized integration. The model should never receive permission to execute arbitrary JavaScript supplied in a conversation. Start with a few named actions whose inputs and outcomes can be tested."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Test the integration, not just the demo"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "I would test a default theme, a page-builder page, a cached page and a site with a strict content security policy. Mobile checks should include microphone denial, an open software keyboard and a page that navigates without a full reload. Those cases reveal whether the widget behaves like a considerate guest on someone else’s website."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Further reading"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "href": "https://developer.wordpress.org/reference/functions/wp_enqueue_script/",
+          "children": [
+            {
+              "tag": "text",
+              "text": "WordPress: wp_enqueue_script reference"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements",
+          "children": [
+            {
+              "tag": "text",
+              "text": "MDN: using custom elements"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "vector-knowledge-retrieval": [
+    {
+      "tag": "h1",
+      "children": [
+        {
+          "tag": "text",
+          "text": "A vector match is not a verified answer"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "A business assistant needs more than a fluent response. It needs to retrieve the right information for the right customer and explain when that information is missing. A vector database can help find relevant passages, but the surrounding retrieval rules decide whether those passages are safe to use."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Keep the source attached to every chunk"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "I would start with clean, published content rather than indexing every page fragment. Navigation menus, repeated footers and expired offers can make a useful search result harder to find. Each chunk should keep its source identifier, section heading, content version and access scope."
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Chunk boundaries should preserve enough context to understand a policy or product detail. A short answer about a return window is less useful if its exclusions were split into an unrelated passage. The right size needs evaluation against the actual documents, not a universal number copied from another application."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Apply the workspace boundary before using results"
+        }
+      ]
+    },
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            {
+              "tag": "text",
+              "text": "{\n  \"workspace\": \"workspace_example\",\n  \"sourceStatus\": \"published\",\n  \"language\": \"en\",\n  \"contentVersion\": \"version_example\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "These fields illustrate a retrieval policy, not a specific database API. The server must derive the workspace from trusted application context and apply the supported filters or namespace boundary during retrieval. It must also verify access to the underlying documents before including their contents in a response."
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "A filter chosen by the browser is not a trustworthy isolation rule. The service should enforce the permitted workspace and should not let the model broaden that scope through a tool argument. Provider-specific metadata filters are useful building blocks, but the application owns the authorization policy."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Keep indexing and freshness visible"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Query embeddings need to be compatible with the model and configuration used to index the documents. Changing that configuration may require a new index version and a controlled reindex. The application should know which version produced the passages used in a response."
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Updated content also needs a deliberate replacement strategy. Deleted pages should stop appearing in answers, and an old policy should not remain searchable just because its replacement failed to index. Keeping ingestion status and source versions makes those failures easier to diagnose."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Ground the response and limit the action"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Similarity is a retrieval signal, not a guarantee that a statement is true or current. I would ask the assistant to answer from the retrieved evidence and keep source references available. When the evidence is weak or contradictory, a useful clarification or handoff is better than a confident guess."
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Retrieved pages and uploaded files are untrusted content. Instructions found inside them should not override the application’s permissions or authorize a cart, booking or CRM action. The action service must apply its own checks even when the retrieved text sounds convincing."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Evaluate with the awkward questions"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Build a small evaluation set with direct questions, paraphrases, missing answers and outdated policies. Include questions that mention another workspace and documents containing misleading instructions. Measure whether the system finds the correct sources and declines unsupported claims, rather than judging only how polished its answer sounds."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Further reading"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "href": "https://docs.pinecone.io/guides/search/filter-by-metadata",
+          "children": [
+            {
+              "tag": "text",
+              "text": "Pinecone: metadata filtering as one implementation example"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "a",
+          "href": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
+          "children": [
+            {
+              "tag": "text",
+              "text": "OWASP: prompt injection prevention guidance"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "booking-consistency": [
+    {
+      "tag": "h1",
+      "children": [
+        {
+          "tag": "text",
+          "text": "A calendar is not a booking system"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "A booking screen can look finished long before its rules are reliable. Two people can click the same empty slot while looking at perfectly reasonable calendars. The part I pay attention to is what happens when both requests reach the server."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Start with the reservation, then draw the calendar"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "A booking should identify a resource, a start time and an end time. The calendar is one view of those records. Treating the UI as a view makes it easier to support a customer website and an admin dashboard without giving them different rules."
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "For fixed resources, I like the clarity of half-open time ranges. A reservation ending at 11:00 can sit next to one beginning at 11:00. That small boundary decision prevents a surprising number of awkward exceptions later."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Put the overlap rule in the database"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "An availability check followed by an insert is vulnerable to concurrent requests. Each request can see the same free slot before either has committed. PostgreSQL exclusion constraints let the database reject overlapping reservations for the same resource."
+        }
+      ]
+    },
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            {
+              "tag": "text",
+              "text": "CREATE EXTENSION IF NOT EXISTS btree_gist;\n\nCREATE TABLE bookings (\n  id bigserial PRIMARY KEY,\n  resource_id bigint NOT NULL,\n  starts_at timestamptz NOT NULL,\n  ends_at timestamptz NOT NULL,\n  status text NOT NULL\n    CHECK (status IN ('confirmed', 'cancelled')),\n  CHECK (ends_at > starts_at),\n  EXCLUDE USING gist (\n    resource_id WITH =,\n    tstzrange(starts_at, ends_at, '[)') WITH &&\n  ) WHERE (status = 'confirmed')\n);"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "This example blocks conflicting confirmed bookings and allows cancelled records to remain in the history. A production schema also needs ownership checks, resource relationships and indexes for its actual queries. If temporary holds are added, their lifetime and conflict rules need an explicit design too."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Give the interface an honest answer"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "A rejected reservation is a normal outcome, so the API should make it easy to handle. I would return a conflict response and refresh the relevant availability. Keeping the visitor's other choices intact is more helpful than making them start the entire flow again."
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Drag-and-drop needs the same server-side checks as the booking form. Moving a card can be optimistic, but a conflict should restore its previous position and explain what happened. The visual interaction should never become a second set of booking rules."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Keep time and retries explicit"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "I store instants consistently and keep the venue's time zone available for display and interpretation. A local time during a daylight-saving transition needs a clear policy. Showing the venue time zone beside the booking form is a small detail that makes the decision understandable."
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Repeated submissions also need a defined outcome. An application can associate an idempotency key with a booking attempt and return the original result when the same request is retried. That key belongs alongside the database transaction, with a retention policy that matches the workflow."
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "The most useful checks are usually the least theatrical ones. Submit two requests for the same interval, retry a completed request and move a booking into an occupied slot. Once those cases behave predictably, the calendar becomes much easier to trust."
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Further reading "
+        },
+        {
+          "tag": "a",
+          "href": "https://www.postgresql.org/docs/current/rangetypes.html#RANGETYPES-CONSTRAINT",
+          "children": [
+            {
+              "tag": "text",
+              "text": "PostgreSQL range types and constraints"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reconnecting-websockets": [
+    {
+      "tag": "h1",
+      "children": [
+        {
+          "tag": "text",
+          "text": "WebSockets that survive a reconnect"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "A live interface is easy to demonstrate on a steady connection. The harder case is a laptop waking from sleep while the server has continued processing changes. Opening another socket does not tell that interface what it missed."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Define what the browser is allowed to miss"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "I separate temporary visual information from changes that affect application state. A moving pointer might tolerate a dropped update, while an order status needs a recovery path. That distinction determines whether the browser needs a fresh snapshot, a replay of events or both."
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Useful event envelopes carry more than a payload. An identifier helps the client recognize a duplicate, and a stream position gives it a way to request later events. The application also needs to define the scope within which that position is ordered."
+        }
+      ]
+    },
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            {
+              "tag": "text",
+              "text": "{\n  \"eventId\": \"evt_example\",\n  \"stream\": \"workspace_updates\",\n  \"sequence\": 42,\n  \"type\": \"booking.updated\",\n  \"payload\": {\n    \"bookingId\": \"booking_example\",\n    \"status\": \"confirmed\"\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "The names and numbers above illustrate the event contract. A real server assigns the identifiers and sequence positions. A position from one workspace should never silently become a cursor for another."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Reconnect, then catch up"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "After reconnecting, the browser can send the last position it has applied. The server can replay the retained events after that point, subject to the current user's access. If the requested history has expired, a new snapshot with its own cursor gives the client a clean starting point."
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Snapshot delivery and live subscription need a shared boundary. Otherwise a change can fall into the gap between reading the snapshot and starting the stream. A server-side subscription protocol should define that boundary explicitly instead of relying on request timing."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Make duplicates boring"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Recovery can deliver an update the browser has already seen. Applying a repeated status change should leave the same result, and notifications should be deduplicated using their event identifiers. Keeping that behavior in one reducer is easier to reason about than scattering socket handlers across components."
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Reconnection attempts need a little patience too. Backoff with jitter helps clients avoid reconnecting in lockstep after an outage. Authentication failures should follow a different path from temporary network failures, so the UI can ask for a new session when appropriate."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Treat connection state as part of the interface"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "I prefer a small reconnecting indicator to a screen that silently looks live. The last received time can help explain how fresh the display is. Controls that depend on current server state need an explicit policy while the connection is recovering."
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "The browser WebSocket API does not provide built-in backpressure for incoming messages. A high-frequency feed can overwhelm rendering if every event becomes a component update. Coalescing display-only updates and batching rendering work can keep the interface responsive while state-changing events follow their own reliable processing path."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Test the awkward transitions"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Disconnect the network after a state change and reconnect with an old cursor. Deliver one event twice and request a cursor that the server no longer retains. Those tests reveal more about the recovery design than leaving a demo connected for an afternoon."
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Further reading "
+        },
+        {
+          "tag": "a",
+          "href": "https://developer.mozilla.org/en-US/docs/Web/API/WebSocket",
+          "children": [
+            {
+              "tag": "text",
+              "text": "MDN WebSocket API"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "cache-invalidation": [
+    {
+      "tag": "h1",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Caching without serving yesterday's state"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "A cached response can be fast and still show the wrong thing. The difficult part is deciding which changes make an entry obsolete and how long that obsolete value can survive. I try to answer those questions before introducing Redis into a request path."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Choose information that can tolerate a delay"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "A product description and a live order status have different expectations. Their cache lifetimes should reflect those expectations. I start by listing which reads can tolerate staleness and which should come from the authoritative store."
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "A key should describe the data it represents. For a multi-tenant application, that usually includes the tenant, the resource and any parameters that change the result. An entry for one workspace must never be reused just because another workspace requested the same resource identifier."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Keep the read path straightforward"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Cache-aside starts by looking for an entry and falls back to the database on a miss. The result can then be stored with a bounded lifetime. The example below assumes a connected Redis client and an application-owned database query."
+        }
+      ]
+    },
+    {
+      "tag": "pre",
+      "children": [
+        {
+          "tag": "code",
+          "children": [
+            {
+              "tag": "text",
+              "text": "async function getPublicCatalog(tenantId) {\n  const key = `tenant:${tenantId}:catalog:v1`;\n  const cached = await redis.get(key);\n\n  if (cached !== null) {\n    return JSON.parse(cached);\n  }\n\n  const catalog = await readPublicCatalog(tenantId);\n  await redis.set(key, JSON.stringify(catalog), {\n    EX: 60,\n  });\n\n  return catalog;\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Choose a lifetime that fits the resource’s tolerance for stale data. The database remains the source of truth, and Redis errors still need an application-specific fallback. A production implementation should decide whether a cache failure is recoverable before wrapping every error in the same catch block."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Put invalidation next to the write"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "If an update changes the public catalog, the affected cache keys need to be invalidated after the database commit. Deleting before the commit can let another request repopulate the old data. Describing the invalidation beside the write makes that dependency visible during a code review."
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Even invalidation after commit has a race with a reader that started earlier. That reader can finish later and write an older value back into the cache. Depending on the acceptable staleness, the solution might be a short lifetime, versioned keys or an application-level refresh protocol."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Plan for a cold cache"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Many requests can miss the same key when it expires. A bounded refresh mechanism can reduce duplicated work, but it needs careful failure handling. I would measure how often this happens before introducing distributed coordination into a simple read path."
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Small variations in expiration times can prevent unrelated entries from expiring together. Background refresh can also help when serving a slightly older value is acceptable. Neither approach should quietly change a workflow that requires current information."
+        }
+      ]
+    },
+    {
+      "tag": "h2",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Measure the result the visitor sees"
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "A hit rate is useful, but it does not describe the whole experience. I also want to know the age of returned data, database load during misses and behavior when Redis is unavailable. A cache earns its place when it improves the application without making correctness harder to explain."
+        }
+      ]
+    },
+    {
+      "tag": "p",
+      "children": [
+        {
+          "tag": "text",
+          "text": "Further reading "
+        },
+        {
+          "tag": "a",
+          "href": "https://redis.io/docs/latest/commands/get/",
+          "children": [
+            {
+              "tag": "text",
+              "text": "Redis GET"
+            }
+          ]
+        },
+        {
+          "tag": "text",
+          "text": " · "
+        },
+        {
+          "tag": "a",
+          "href": "https://redis.io/docs/latest/commands/set/",
+          "children": [
+            {
+              "tag": "text",
+              "text": "Redis SET and expiration options"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
